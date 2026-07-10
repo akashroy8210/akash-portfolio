@@ -30,7 +30,8 @@ export default function Hero() {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const response = await fetch('http://127.0.0.1:5000/api/stats');
+        const apiBase = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000';
+        const response = await fetch(`${apiBase}/api/stats`);
         if (response.ok) {
           const data = await response.json();
           setStats({

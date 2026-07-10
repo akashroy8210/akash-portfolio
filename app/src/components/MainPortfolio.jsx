@@ -13,7 +13,8 @@ export default function MainPortfolio() {
   useEffect(() => {
     const incrementViews = async () => {
       try {
-        await fetch('http://127.0.0.1:5000/api/stats/view', {
+        const apiBase = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000';
+        await fetch(`${apiBase}/api/stats/view`, {
           method: 'POST'
         });
       } catch (err) {

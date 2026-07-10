@@ -79,7 +79,8 @@ export default function Projects() {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response = await fetch('http://127.0.0.1:5000/api/projects');
+        const apiBase = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000';
+        const response = await fetch(`${apiBase}/api/projects`);
         if (response.ok) {
           const data = await response.json();
           if (data && data.length > 0) {

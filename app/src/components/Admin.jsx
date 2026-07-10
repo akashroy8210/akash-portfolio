@@ -9,6 +9,8 @@ export default function Admin() {
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
+  const apiBase = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000';
+
   // Attempt login via JWT + Bcrypt endpoint
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
@@ -19,7 +21,7 @@ export default function Admin() {
 
     try {
       // 1. Post to login endpoint
-      const response = await fetch('http://127.0.0.1:5000/api/auth/login', {
+      const response = await fetch(`${apiBase}/api/auth/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -36,7 +38,7 @@ export default function Admin() {
       sessionStorage.setItem('adminToken', token);
 
       // 2. Fetch messages using JWT token
-      const msgResponse = await fetch('http://127.0.0.1:5000/api/contact/messages', {
+      const msgResponse = await fetch(`${apiBase}/api/contact/messages`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -62,7 +64,7 @@ export default function Admin() {
     if (savedToken) {
       const autoLogin = async () => {
         try {
-          const response = await fetch('http://127.0.0.1:5000/api/contact/messages', {
+          const response = await fetch(`${apiBase}/api/contact/messages`, {
             headers: {
               'Authorization': `Bearer ${savedToken}`
             }
@@ -98,7 +100,7 @@ export default function Admin() {
 
     try {
       const token = sessionStorage.getItem('adminToken');
-      const response = await fetch(`http://127.0.0.1:5000/api/contact/messages/${id}`, {
+      const response = await fetch(`${apiBase}/api/contact/messages/${id}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`
