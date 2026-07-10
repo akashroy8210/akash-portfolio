@@ -28,18 +28,19 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', message: 'API server is running.' });
 });
 
-// Database Connection and Server Start
-const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/portfolio';
-console.log('Connecting to MongoDB...');
-
-mongoose.connect(mongoUri)
-  .then(() => {
-    console.log('Successfully connected to MongoDB.');
-    app.listen(PORT, () => {
-      console.log(`Server is listening on port ${PORT}`);
+// Start Express Server immediately on 0.0.0.0 interface
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`API Server is listening on port ${PORT}`);
+  
+  // Connect to MongoDB database in the background
+  const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/portfolio';
+  console.log('Connecting to database in the background...');
+  
+  mongoose.connect(mongoUri)
+    .then(() => {
+      console.log('Successfully connected to MongoDB.');
+    })
+    .catch((err) => {
+      console.error('MongoDB database connection error:', err);
     });
-  })
-  .catch((err) => {
-    console.error('MongoDB database connection error:', err);
-    process.exit(1);
-  });
+});
