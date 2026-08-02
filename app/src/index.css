@@ -6,32 +6,37 @@
   --color-secondary: #0d9488;
   --font-heading: "Space Grotesk", sans-serif;
   --font-sans: "Inter", sans-serif;
+  --font-mono: "Space Mono", monospace;
 }
 
 /* Base style resets */
 body {
   font-family: var(--font-sans);
-  background-color: #070a13; /* Deep slate-sapphire black */
+  background-color: #030014; /* Pure obsidian coder background */
+  /* Subtle developer dot-matrix grid overlay */
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  position: relative;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
 }
 
-/* Custom scrollbar matching new sapphire/emerald theme */
+/* Custom scrollbar matching neon coder theme */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #070a13;
+  background: #030014;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b; /* dark slate */
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b82f6;
+  background: #06b6d4; /* Cyber Cyan */
 }

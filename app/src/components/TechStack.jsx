@@ -1,36 +1,82 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Terminal, FileCode } from 'lucide-react';
+import { Terminal, FileCode, Folder, ChevronDown, ChevronRight, Play, Cpu, Server, Laptop } from 'lucide-react';
 
-const skillTabs = [
+const files = [
   {
-    name: 'Frontend',
-    filename: 'Frontend.json',
-    language: 'JSON',
-    items: ['React JS', 'JavaScript', 'HTML & CSS'],
+    name: 'React.jsx',
+    path: 'frontend/React.jsx',
+    lang: 'javascript',
+    icon: <Laptop size={14} className="text-cyan-400" />,
+    code: `import React, { useState, useEffect } from 'react';
+
+// Akash's Frontend Engine Hook
+export function useSystemsState(initial = {}) {
+  const [state, setState] = useState(initial);
+  
+  useEffect(() => {
+    console.log("akash.dev: UI engine rendered successfully.");
+  }, [state]);
+
+  return [state, setState];
+}`
   },
   {
-    name: 'Backend & APIs',
-    filename: 'Backend.js',
-    language: 'JS',
-    items: ['Node JS', 'Express JS', 'REST API', 'WebSocket', 'Mongoose', 'Redis'],
+    name: 'Express.js',
+    path: 'backend/Express.js',
+    lang: 'javascript',
+    icon: <Server size={14} className="text-emerald-400" />,
+    code: `import express from 'express';
+import jwt from 'jsonwebtoken';
+
+const router = express.Router();
+
+// Real-Time Request Security Gateway
+router.use((req, res, next) => {
+  const token = req.headers.authorization?.split(' ')[1];
+  if (!token) return res.status(401).json({ error: "Access Denied" });
+
+  try {
+    req.admin = jwt.verify(token, process.env.JWT_SECRET);
+    next();
+  } catch (err) {
+    res.status(403).json({ error: "Invalid Token Signature" });
+  }
+});`
   },
   {
-    name: 'Systems & Logic',
-    filename: 'Systems.cpp',
-    language: 'C++',
-    items: ['C++', 'Python', 'Socket Programming', 'OOPs Concepts'],
-  },
+    name: 'Algorithm.cpp',
+    path: 'systems/Algorithm.cpp',
+    lang: 'cpp',
+    icon: <Cpu size={14} className="text-purple-400" />,
+    code: `#include <iostream>
+#include <vector>
+
+using namespace std;
+
+// Akash's High-Performance Core Search
+template <typename T>
+int binarySearch(const vector<T>& arr, T target) {
+    int low = 0, high = arr.size() - 1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (arr[mid] == target) return mid;
+        if (arr[mid] < target) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}`
+  }
 ];
 
 export default function TechStack() {
-  const [activeTab, setActiveTab] = useState(0);
+  const [activeFileIdx, setActiveFileIdx] = useState(0);
   const [terminalMode, setTerminalMode] = useState('code'); // 'code' or 'shell'
-  const currentTab = skillTabs[activeTab];
+  const currentFile = files[activeFileIdx];
 
   // Shell history state
   const [shellHistory, setShellHistory] = useState([
-    { type: 'output', text: "Welcome to Akash's Interactive Shell v1.0.0." },
-    { type: 'output', text: 'Type "help" to view list of available core commands.' },
+    { type: 'output', text: "Welcome to Akash's Interactive Shell v2.1.0." },
+    { type: 'output', text: 'Type "help" to view core command registry.' },
   ]);
   const [shellInput, setShellInput] = useState('');
   const shellEndRef = useRef(null);
@@ -65,44 +111,17 @@ export default function TechStack() {
         ];
         break;
       case 'ls':
-        responseLines = ['Frontend.json    Backend.js    Systems.cpp'];
+        responseLines = ['React.jsx    Express.js    Algorithm.cpp'];
         break;
       case 'cat':
         if (!arg) {
-          responseLines = ['Usage: cat [filename] (e.g. cat Frontend.json)'];
-        } else if (arg === 'frontend.json') {
-          responseLines = [
-            '{',
-            '  "FrontendStack": [',
-            '    "React JS",',
-            '    "JavaScript",',
-            '    "HTML & CSS"',
-            '  ]',
-            '}'
-          ];
-        } else if (arg === 'backend.js') {
-          responseLines = [
-            'const backendStack = [',
-            '  "Node JS",',
-            '  "Express JS",',
-            '  "REST API",',
-            '  "WebSocket",',
-            '  "Mongoose",',
-            '  "Redis"',
-            '];'
-          ];
-        } else if (arg === 'systems.cpp') {
-          responseLines = [
-            '#include <iostream>',
-            'using namespace std;',
-            '',
-            'const string systemsStack[] = {',
-            '  "C++",',
-            '  "Python",',
-            '  "Socket Programming",',
-            '  "OOPs Concepts"',
-            '};'
-          ];
+          responseLines = ['Usage: cat [filename] (e.g. cat React.jsx)'];
+        } else if (arg === 'react.jsx') {
+          responseLines = files[0].code.split('\n');
+        } else if (arg === 'express.js') {
+          responseLines = files[1].code.split('\n');
+        } else if (arg === 'algorithm.cpp') {
+          responseLines = files[2].code.split('\n');
         } else {
           responseLines = [`cat: ${arg}: No such file in workspace. Try "ls"`];
         }
@@ -112,7 +131,7 @@ export default function TechStack() {
           'Email: akashroy73826@gmail.com',
           'LinkedIn: linkedin.com/in/akash-roy-961348389',
           'Instagram: instagram.com/_akash__roy_143',
-          'Side Startup: giftalchemy.com'
+          'Side Startup: ankasurprise.in'
         ];
         break;
       case 'clear':
@@ -133,12 +152,15 @@ export default function TechStack() {
   };
 
   const selectFile = (idx) => {
-    setActiveTab(idx);
+    setActiveFileIdx(idx);
     setTerminalMode('code');
   };
 
+  // Convert code block into array of lines for visual index rendering
+  const codeLines = currentFile.code.split('\n');
+
   return (
-    <section id="tech" className="py-32 bg-slate-950 relative overflow-hidden">
+    <section id="tech" className="py-32 bg-[#030014] relative overflow-hidden">
       {/* Background ambient orbs */}
       <div className="absolute top-[30%] right-[5%] w-72 h-72 rounded-full bg-cyan-950/10 blur-[100px] pointer-events-none animate-float-1" />
 
@@ -146,126 +168,182 @@ export default function TechStack() {
         
         {/* Section Title */}
         <div className="text-center mb-20">
-          <span className="text-xs font-bold text-cyan-500 uppercase tracking-widest block mb-3 font-mono">02 / Skills</span>
+          <span className="text-xs font-bold text-cyan-500 uppercase tracking-widest block mb-3 font-mono">02 / Workspace</span>
           <h2 className="font-heading font-black text-4xl md:text-6xl text-white tracking-normal leading-normal">
-            My Tech Stack
+            Tech Workspace
           </h2>
           <div className="w-16 h-1 bg-cyan-500 rounded mt-5 mx-auto" />
         </div>
 
-        {/* Interactive Terminal Component - Removed override borders */}
-        <div className="w-full rounded-3xl overflow-hidden font-mono text-base leading-relaxed glass-card shadow-2xl">
+        {/* IDE Simulator Panel */}
+        <div className="w-full rounded-2xl overflow-hidden font-mono text-xs md:text-sm leading-relaxed glass-card shadow-2xl">
           
-          {/* Terminal Window Top Bar */}
-          <div className="flex items-center justify-between px-6 py-4.5 border-b border-slate-900 bg-slate-900/40">
-            {/* Window buttons */}
-            <div className="flex items-center gap-2.5">
-              <span className="w-3.5 h-3.5 rounded-full bg-red-500/80 inline-block" />
-              <span className="w-3.5 h-3.5 rounded-full bg-yellow-500/80 inline-block" />
-              <span className="w-3.5 h-3.5 rounded-full bg-green-500/80 inline-block" />
+          {/* Top IDE Window Header */}
+          <div className="flex items-center justify-between px-5 py-3 border-b border-slate-900/60 bg-slate-900/20">
+            {/* Action buttons */}
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-red-500/60 inline-block" />
+              <span className="w-3 h-3 rounded-full bg-yellow-500/60 inline-block" />
+              <span className="w-3 h-3 rounded-full bg-green-500/60 inline-block" />
             </div>
             
-            {/* Terminal Title */}
-            <div className="flex items-center gap-2 text-zinc-550 text-xs md:text-sm">
-              <Terminal size={16} className="text-cyan-500/80" />
-              <span>bash - akash@iitg-core</span>
+            {/* Title / Current open tab */}
+            <div className="flex items-center gap-2 text-zinc-550 text-[11px] font-bold tracking-widest uppercase">
+              <FileCode size={13} className="text-cyan-500/80" />
+              <span>Workspace IDE - akash@iitg-core</span>
             </div>
 
-            <div className="w-16" />
+            <div className="w-12" />
           </div>
 
-          <div className="flex flex-col md:flex-row min-h-[400px]">
-            {/* Sidebar Workspace */}
-            <div className="w-full md:w-[260px] bg-slate-950/40 border-r border-slate-900/60 p-6 space-y-2 shrink-0">
-              <p className="text-[11px] font-bold tracking-widest text-zinc-650 uppercase px-3.5 mb-4 font-mono">
-                Workspace Files
-              </p>
+          <div className="flex flex-col md:flex-row min-h-[420px]">
+            
+            {/* Left Folder File Tree Sidebar */}
+            <div className="w-full md:w-[240px] bg-slate-950/20 border-r border-slate-900/60 p-5 space-y-3 shrink-0">
               
-              <div className="space-y-1.5">
-                {skillTabs.map((tab, idx) => (
-                  <button
-                    key={tab.name}
-                    onClick={() => selectFile(idx)}
-                    className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all text-left text-sm font-semibold cursor-pointer ${
-                      activeTab === idx && terminalMode === 'code'
-                        ? 'bg-cyan-600/10 text-cyan-400 border-l-2 border-cyan-500'
-                        : 'text-zinc-550 hover:bg-slate-900/20 hover:text-zinc-300'
-                    }`}
-                  >
-                    <FileCode size={16} className={activeTab === idx && terminalMode === 'code' ? 'text-cyan-400' : 'text-zinc-555'} />
-                    {tab.filename}
-                  </button>
-                ))}
+              <div className="flex items-center gap-1.5 text-zinc-550 text-[10px] font-bold uppercase tracking-widest px-2">
+                <ChevronDown size={14} />
+                <span>portfolio-project</span>
+              </div>
+              
+              {/* File Tree List */}
+              <div className="pl-3 space-y-1">
+                {/* Frontend Folder */}
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 px-2 py-1 text-slate-400 font-semibold text-xs">
+                    <Folder size={13} className="text-cyan-500/70" />
+                    <span>frontend</span>
+                  </div>
+                  <div className="pl-4">
+                    <button
+                      onClick={() => selectFile(0)}
+                      className={`w-full flex items-center gap-2 px-3 py-1.5 rounded-lg text-left text-xs font-medium transition-colors cursor-pointer ${
+                        activeFileIdx === 0 && terminalMode === 'code'
+                          ? 'bg-cyan-600/10 text-cyan-400 border-l border-cyan-500'
+                          : 'text-zinc-500 hover:bg-slate-900/20 hover:text-zinc-300'
+                      }`}
+                    >
+                      <FileCode size={12} />
+                      React.jsx
+                    </button>
+                  </div>
+                </div>
+
+                {/* Backend Folder */}
+                <div className="space-y-1 pt-1.5">
+                  <div className="flex items-center gap-2 px-2 py-1 text-slate-400 font-semibold text-xs">
+                    <Folder size={13} className="text-emerald-500/70" />
+                    <span>backend</span>
+                  </div>
+                  <div className="pl-4">
+                    <button
+                      onClick={() => selectFile(1)}
+                      className={`w-full flex items-center gap-2 px-3 py-1.5 rounded-lg text-left text-xs font-medium transition-colors cursor-pointer ${
+                        activeFileIdx === 1 && terminalMode === 'code'
+                          ? 'bg-cyan-600/10 text-cyan-400 border-l border-cyan-500'
+                          : 'text-zinc-500 hover:bg-slate-900/20 hover:text-zinc-300'
+                      }`}
+                    >
+                      <FileCode size={12} />
+                      Express.js
+                    </button>
+                  </div>
+                </div>
+
+                {/* Systems Folder */}
+                <div className="space-y-1 pt-1.5">
+                  <div className="flex items-center gap-2 px-2 py-1 text-slate-400 font-semibold text-xs">
+                    <Folder size={13} className="text-purple-500/70" />
+                    <span>systems</span>
+                  </div>
+                  <div className="pl-4">
+                    <button
+                      onClick={() => selectFile(2)}
+                      className={`w-full flex items-center gap-2 px-3 py-1.5 rounded-lg text-left text-xs font-medium transition-colors cursor-pointer ${
+                        activeFileIdx === 2 && terminalMode === 'code'
+                          ? 'bg-cyan-600/10 text-cyan-400 border-l border-cyan-500'
+                          : 'text-zinc-500 hover:bg-slate-900/20 hover:text-zinc-300'
+                      }`}
+                    >
+                      <FileCode size={12} />
+                      Algorithm.cpp
+                    </button>
+                  </div>
+                </div>
+
               </div>
 
-              {/* Shell Trigger in Sidebar */}
+              {/* Console Trigger Node */}
               <div className="pt-4 border-t border-slate-900/60 mt-4">
                 <button
                   onClick={() => setTerminalMode('shell')}
-                  className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all text-left text-sm font-semibold cursor-pointer ${
+                  className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-left text-xs font-semibold transition-all cursor-pointer ${
                     terminalMode === 'shell'
-                      ? 'bg-cyan-600/10 text-cyan-400 border-l-2 border-cyan-500'
-                      : 'text-zinc-550 hover:bg-slate-900/20 hover:text-zinc-300'
+                      ? 'bg-purple-600/10 text-purple-400 border-l border-purple-500'
+                      : 'text-zinc-500 hover:bg-slate-900/20 hover:text-zinc-300'
                   }`}
                 >
-                  <Terminal size={16} className={terminalMode === 'shell' ? 'text-cyan-400' : 'text-zinc-550'} />
+                  <Terminal size={13} className={terminalMode === 'shell' ? 'text-purple-400' : 'text-zinc-500'} />
                   <span>Interactive Shell</span>
                 </button>
               </div>
+
             </div>
 
-            {/* Main Window Area */}
-            <div className="flex-1 p-8 md:p-10 relative flex flex-col justify-between h-[420px] md:h-auto overflow-hidden">
+            {/* Code Workspace Editor Panel */}
+            <div className="flex-1 p-6 md:p-8 relative flex flex-col justify-between h-[450px] md:h-auto overflow-hidden bg-[#040118]/45">
               
-              {/* Header Mode Tabs */}
-              <div className="absolute top-5 right-6 flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-zinc-600 font-mono">
+              {/* Top editor tabs */}
+              <div className="absolute top-4 right-6 flex items-center gap-4 text-[10px] font-bold uppercase tracking-wider text-zinc-600 font-mono">
                 <button
                   onClick={() => setTerminalMode('code')}
-                  className={`hover:text-cyan-400 cursor-pointer ${terminalMode === 'code' ? 'text-cyan-400 font-bold border-b border-cyan-500 pb-0.5' : ''}`}
+                  className={`hover:text-cyan-400 cursor-pointer ${terminalMode === 'code' ? 'text-cyan-400 border-b border-cyan-500 pb-0.5' : ''}`}
                 >
-                  Source Code
+                  file_editor
                 </button>
                 <button
                   onClick={() => setTerminalMode('shell')}
-                  className={`hover:text-cyan-400 cursor-pointer ${terminalMode === 'shell' ? 'text-cyan-400 font-bold border-b border-cyan-500 pb-0.5' : ''}`}
+                  className={`hover:text-purple-400 cursor-pointer ${terminalMode === 'shell' ? 'text-purple-400 border-b border-purple-500 pb-0.5' : ''}`}
                 >
-                  Interactive Shell
+                  terminal_shell
                 </button>
               </div>
 
               {terminalMode === 'code' ? (
-                /* CODE PRINT MODE */
-                <div className="space-y-6 text-sm md:text-base lg:text-lg flex-1">
-                  <div>
-                    <span className="text-zinc-500">const</span>{' '}
-                    <span className="text-cyan-400">{currentTab.name.toLowerCase().replace(/[^a-z]/g, '')}Stack</span>{' '}
-                    <span className="text-zinc-550">=</span>{' '}
-                    <span className="text-zinc-400">[</span>
-                  </div>
-
-                  <div className="pl-8 space-y-3.5">
-                    {currentTab.items.map((item, index) => (
-                      <div key={item} className="flex items-center gap-3.5 max-w-md group">
-                        <span className="text-zinc-650 select-none text-xs md:text-sm w-5 font-mono">
-                          {String(index + 1).padStart(2, '0')}
-                        </span>
-                        <span className="text-cyan-300 font-semibold">"{item}"</span>
-                        {index < currentTab.items.length - 1 && (
-                          <span className="text-zinc-550">,</span>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-
-                  <div>
-                    <span className="text-zinc-400">];</span>
-                  </div>
+                /* SYNTAX HIGHLIGHTED CODE COMPONENT */
+                <div className="flex-1 font-mono text-[11px] md:text-xs text-slate-350 pr-2 overflow-y-auto leading-relaxed select-text space-y-1 pt-6">
+                  {codeLines.map((line, idx) => (
+                    <div key={idx} className="flex items-start gap-4">
+                      {/* Line Number index */}
+                      <span className="text-zinc-650 select-none text-[10px] w-6 text-right font-mono pr-1.5 border-r border-slate-900">
+                        {idx + 1}
+                      </span>
+                      
+                      {/* Code string parsing block */}
+                      <pre className="flex-1 whitespace-pre-wrap font-sans font-light">
+                        {/* 
+                          Basic custom syntax highlight stubs to render beautiful colors!
+                        */}
+                        {line.split(' ').map((word, wIdx) => {
+                          let style = "text-slate-300";
+                          if (word.startsWith('"') || word.startsWith('`') || word.startsWith("'")) style = "text-orange-300";
+                          else if (['const', 'let', 'export', 'import', 'from', 'function', 'class', 'typename', 'template', 'return', 'if', 'else', 'while', 'using', 'namespace', 'struct'].includes(word.replace(/[^a-z]/gi, ''))) style = "text-purple-400 font-semibold";
+                          else if (['useState', 'useEffect', 'console', 'log', 'binarySearch', 'connect', 'listen', 'use'].includes(word.replace(/[^a-z]/gi, ''))) style = "text-cyan-400";
+                          else if (word.startsWith('//')) style = "text-zinc-550 italic";
+                          else if (word.startsWith('#')) style = "text-emerald-500 font-semibold";
+                          
+                          return <span key={wIdx} className={`${style} mr-1`}>{word}</span>;
+                        })}
+                      </pre>
+                    </div>
+                  ))}
                 </div>
               ) : (
-                /* INTERACTIVE SHELL MODE */
-                <div className="flex-1 flex flex-col justify-between h-full overflow-hidden pt-8">
-                  {/* Shell Output Log */}
-                  <div className="flex-1 overflow-y-auto space-y-2.5 pr-2 font-mono text-xs md:text-sm text-slate-350 select-text">
+                /* INTERACTIVE SHELL COMPONENT */
+                <div className="flex-1 flex flex-col justify-between h-full overflow-hidden pt-6">
+                  
+                  {/* Console History list */}
+                  <div className="flex-1 overflow-y-auto space-y-2.5 pr-2 font-mono text-[11px] md:text-xs text-slate-400 select-text">
                     {shellHistory.map((line, idx) => (
                       <div key={idx}>
                         {line.type === 'input' ? (
@@ -274,36 +352,36 @@ export default function TechStack() {
                             <span className="text-white font-semibold">{line.text}</span>
                           </div>
                         ) : (
-                          <div className="text-cyan-400/80 whitespace-pre-wrap leading-relaxed">{line.text}</div>
+                          <div className="text-cyan-400/90 whitespace-pre-wrap leading-relaxed">{line.text}</div>
                         )}
                       </div>
                     ))}
                     <div ref={shellEndRef} />
                   </div>
 
-                  {/* Shell Prompt Form */}
-                  <form onSubmit={handleCommandSubmit} className="flex items-center gap-2.5 pt-4 border-t border-slate-900/60 mt-4 shrink-0 font-mono text-xs md:text-sm">
+                  {/* Terminal input form */}
+                  <form onSubmit={handleCommandSubmit} className="flex items-center gap-2 pt-3 border-t border-slate-900/60 mt-3 shrink-0 font-mono text-[11px] md:text-xs">
                     <span className="text-slate-500 font-bold shrink-0">akash@iitg:~$</span>
                     <input
                       type="text"
                       value={shellInput}
                       onChange={(e) => setShellInput(e.target.value)}
-                      placeholder="Type a command (e.g. 'help', 'ls', 'contact')..."
-                      className="flex-1 bg-transparent border-none outline-none text-cyan-300 caret-cyan-400 font-bold placeholder-zinc-700"
+                      placeholder="Type commands (e.g. 'help', 'ls', 'cat React.jsx')..."
+                      className="flex-1 bg-transparent border-none outline-none text-cyan-300 caret-cyan-400 font-bold placeholder-zinc-750"
                       autoFocus
                     />
                   </form>
                 </div>
               )}
 
-              {/* Console Logs Footer (only shows in code mode) */}
+              {/* IDE Console bottom status footer */}
               {terminalMode === 'code' && (
-                <div className="mt-12 pt-6 border-t border-slate-905/60 flex items-center justify-between text-xs md:text-sm shrink-0">
-                  <div className="flex items-center gap-2.5 text-cyan-500/80">
-                    <span className="animate-pulse font-bold">&gt;</span>
-                    <span>Compilation success. Stack initialized.</span>
+                <div className="mt-8 pt-4 border-t border-slate-900/60 flex items-center justify-between text-[10px] text-slate-550 shrink-0">
+                  <div className="flex items-center gap-1.5 text-cyan-400/90">
+                    <Play size={10} className="fill-cyan-400/80" />
+                    <span>Compiling node: {currentFile.name} success</span>
                   </div>
-                  <span className="text-zinc-650 font-mono">UTF-8</span>
+                  <span>Line {codeLines.length}, Col 1 • UTF-8</span>
                 </div>
               )}
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Code2, Globe } from 'lucide-react';
 
 const navLinks = [
   { label: 'Home', href: '#home' },
@@ -19,7 +19,7 @@ export default function Navbar() {
       setScrolled(window.scrollY > 20);
 
       const sections = navLinks.map(link => link.href.substring(1));
-      const scrollPosition = window.scrollY + 100;
+      const scrollPosition = window.scrollY + 120;
 
       for (const section of sections) {
         const el = document.getElementById(section);
@@ -43,30 +43,35 @@ export default function Navbar() {
     setIsOpen(false);
     const target = document.querySelector(href);
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+      const topOffset = target.offsetTop - 100;
+      window.scrollTo({
+        top: topOffset,
+        behavior: 'smooth'
+      });
     }
   };
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-6xl rounded-2xl border transition-all duration-500 font-mono ${
         scrolled
-          ? 'bg-slate-950/80 backdrop-blur-md border-b border-slate-900/60 py-3.5'
-          : 'bg-transparent py-6'
+          ? 'bg-[#030014]/80 border-slate-900 shadow-[0_15px_50px_rgba(0,0,0,0.8),inset_0_1px_0_0_rgba(255,255,255,0.05)] backdrop-blur-md py-3 px-6'
+          : 'bg-transparent border-transparent py-5 px-6'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 flex items-center justify-between">
-        {/* Brand Logo - Styled Text */}
+      <div className="flex items-center justify-between">
+        {/* Brand Logo - Coder Styled */}
         <a
           href="#home"
           onClick={(e) => handleLinkClick(e, '#home')}
-          className="font-heading font-black text-white text-2xl tracking-widest hover:opacity-80 transition-opacity"
+          className="font-heading font-black text-white text-xl tracking-wider hover:text-cyan-400 transition-colors flex items-center gap-2 group"
         >
-          AKASH ROY
+          <Code2 size={20} className="text-cyan-400 group-hover:rotate-12 transition-transform" />
+          <span>akash.dev</span>
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-10">
+        <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => {
             const sectionName = link.href.substring(1);
             const isActive = activeSection === sectionName;
@@ -75,40 +80,42 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className={`font-sans text-sm font-medium tracking-widest transition-all relative py-1 uppercase hover:text-cyan-400 ${
-                  isActive ? 'text-white font-bold' : 'text-slate-400'
+                className={`text-xs font-semibold tracking-widest transition-all relative py-1 uppercase hover:text-cyan-400 ${
+                  isActive ? 'text-cyan-400' : 'text-slate-400'
                 }`}
               >
                 {link.label}
                 {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-cyan-400 rounded-full" />
+                  <span className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full" />
                 )}
               </a>
             );
           })}
           
+          {/* Newly launched App indicator button */}
           <a
-            href="https://giftalchemy.com"
+            href="https://ankasurprise.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-cyan-550/20 bg-cyan-605/10 text-cyan-400 hover:bg-cyan-600 hover:text-white transition-all text-xs font-bold uppercase tracking-wider"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-purple-550/20 bg-purple-605/10 text-purple-400 hover:bg-purple-600 hover:text-white transition-all text-xs font-bold uppercase tracking-wider shadow-[0_0_20px_rgba(168,85,247,0.1)] cursor-pointer"
           >
-            GiftAlchemy
+            <Globe size={13} />
+            Anka Surprise
           </a>
         </div>
 
         {/* Mobile Toggle */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-zinc-400 hover:text-white transition-colors"
+          className="md:hidden text-zinc-400 hover:text-white transition-colors cursor-pointer"
         >
-          {isOpen ? <X size={26} /> : <Menu size={26} />}
+          {isOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-slate-950/98 border-b border-slate-900 px-6 py-8 space-y-5 absolute top-full left-0 right-0 backdrop-blur-lg">
+        <div className="md:hidden mt-4 rounded-xl border border-slate-900 bg-[#030014]/95 p-5 space-y-4 backdrop-blur-lg shadow-2xl">
           {navLinks.map((link) => {
             const sectionName = link.href.substring(1);
             const isActive = activeSection === sectionName;
@@ -117,7 +124,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className={`block font-sans text-base font-semibold py-1.5 uppercase ${
+                className={`block text-sm font-semibold py-1 uppercase tracking-wider ${
                   isActive ? 'text-cyan-400 border-l-2 border-cyan-500 pl-3' : 'text-zinc-400 pl-3'
                 }`}
               >
@@ -125,14 +132,15 @@ export default function Navbar() {
               </a>
             );
           })}
-          <div className="pt-3 pl-3">
+          <div className="pt-2 pl-3">
             <a
-              href="https://giftalchemy.com"
+              href="https://ankasurprise.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-5 py-3 rounded-lg bg-cyan-605 text-white text-sm font-bold w-full justify-center shadow-lg shadow-cyan-600/20 uppercase tracking-wider"
+              className="flex items-center gap-2 px-5 py-3.5 rounded-xl bg-purple-650 hover:bg-purple-600 text-white text-xs font-bold w-full justify-center shadow-lg shadow-purple-600/20 uppercase tracking-wider cursor-pointer"
             >
-              Visit GiftAlchemy Business
+              <Globe size={14} />
+              Visit Anka Surprise
             </a>
           </div>
         </div>

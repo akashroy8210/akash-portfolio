@@ -25,7 +25,7 @@ export default function MainPortfolio() {
   }, []);
 
   return (
-    <div className="bg-slate-950 text-slate-100 min-h-screen">
+    <div className="bg-[#030014] text-slate-100 min-h-screen">
       {/* Navigation */}
       <Navbar />
 
@@ -39,27 +39,27 @@ export default function MainPortfolio() {
       </main>
 
       {/* Footer */}
-      <footer className="py-12 border-t border-slate-900 bg-slate-955 px-6">
+      <footer className="py-12 border-t border-slate-900/60 bg-[#040118]/40 px-6 font-mono text-xs">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-zinc-550 text-xs md:text-sm font-medium text-center sm:text-left">
-            &copy; {currentYear} Akash. All rights reserved.
+          <p className="text-zinc-550 text-[11px] font-medium text-center sm:text-left">
+            &copy; {currentYear} akash.dev. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <a
               href="https://github.com/akashroy8210"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs md:text-sm text-zinc-500 hover:text-cyan-400 transition-colors"
+              className="text-zinc-500 hover:text-cyan-400 transition-colors"
             >
               GitHub
             </a>
             <a
-              href="https://giftalchemy.com"
+              href="https://ankasurprise.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs md:text-sm text-zinc-500 hover:text-cyan-400 transition-colors"
+              className="text-zinc-500 hover:text-cyan-400 transition-colors"
             >
-              GiftAlchemy Gifting Startup
+              Anka Surprise Startup
             </a>
           </div>
         </div>

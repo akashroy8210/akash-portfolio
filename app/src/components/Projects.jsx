@@ -21,15 +21,26 @@ const GithubIcon = ({ size = 18, className = "" }) => (
 );
 
 const iconMap = {
-  ClipboardList: <ClipboardList size={22} className="text-blue-400" />,
-  BookOpen: <BookOpen size={22} className="text-cyan-400" />,
-  Gift: <Gift size={22} className="text-teal-400" />,
-  Cpu: <Cpu size={22} className="text-violet-400" />,
-  FolderGit2: <FolderGit2 size={20} className="text-zinc-550 group-hover:text-blue-400 transition-colors" />
+  ClipboardList: <ClipboardList size={22} className="text-blue-450" />,
+  BookOpen: <BookOpen size={22} className="text-cyan-455" />,
+  Gift: <Gift size={22} className="text-purple-450" />,
+  Cpu: <Cpu size={22} className="text-violet-450" />,
+  FolderGit2: <FolderGit2 size={20} className="text-zinc-550 group-hover:text-blue-450 transition-colors" />
 };
 
-// High-reliability Fallback Projects Data
+// High-reliability Fallback Projects Data - transition GiftAlchemy to Anka Surprise
 const fallbackProjects = [
+  {
+    title: 'Anka Surprise',
+    sub: 'Custom Surprise Experience Startup',
+    description: 'My live surprise experiences startup. We design, package, and ship premium customized surprise gift boxes and plan curated anniversary/birthday experience packages. The platform handles direct ordering, personalization parameters, and automated tracking integrations.',
+    tag: 'Live Business',
+    link: 'https://ankasurprise.in',
+    tags: ['E-Commerce', 'Node JS', 'MongoDB', 'Business Operations', 'Logistics'],
+    iconType: 'Gift',
+    status: 'Live & Operational',
+    version: 'v2.4.0'
+  },
   {
     title: 'Doctor Queue System',
     sub: 'Real-time Clinic Queue Manager',
@@ -38,7 +49,9 @@ const fallbackProjects = [
     link: 'https://queue-management-system-frontend-eight.vercel.app/reception',
     github: 'https://github.com/akashroy8210',
     tags: ['React JS', 'Node JS', 'Express JS', 'WebSocket', 'Socket', 'REST API'],
-    iconType: 'ClipboardList'
+    iconType: 'ClipboardList',
+    status: 'Deploys Live',
+    version: 'v1.1.2'
   },
   {
     title: 'Technopedia Portal',
@@ -48,16 +61,9 @@ const fallbackProjects = [
     link: 'https://technothlon.techniche.org.in/technopedia-login',
     github: 'https://github.com/akashroy8210',
     tags: ['React JS', 'Tailwind CSS', 'Node JS', 'Express JS', 'REST API'],
-    iconType: 'BookOpen'
-  },
-  {
-    title: 'GiftAlchemy',
-    sub: 'Live Gifting & Custom Box Venture',
-    description: 'My live surprise experiences startup. We design, package, and ship premium customized surprise gift boxes and plan curated anniversary/birthday experience packages. The platform handles direct ordering, personalization parameters, and automated tracking integrations.',
-    tag: 'Live Business',
-    link: 'https://giftalchemy.com',
-    tags: ['Business Operations', 'E-Commerce', 'Brand Design', 'Logistics'],
-    iconType: 'Gift'
+    iconType: 'BookOpen',
+    status: 'Active / Maintained',
+    version: 'v3.0.1'
   },
   {
     title: 'QuizFlow',
@@ -67,7 +73,9 @@ const fallbackProjects = [
     link: 'https://akashroy8210.github.io/quiz-app/',
     github: 'https://github.com/akashroy8210/quiz-app',
     tags: ['React JS', 'JavaScript', 'HTML CSS', 'Vite'],
-    iconType: 'FolderGit2'
+    iconType: 'FolderGit2',
+    status: 'Live / Build Success',
+    version: 'v1.0.0'
   }
 ];
 
@@ -84,7 +92,16 @@ export default function Projects() {
         if (response.ok) {
           const data = await response.json();
           if (data && data.length > 0) {
-            setProjects(data);
+            // Merge custom dynamic properties with fallback if missing
+            const merged = data.map(dbProj => {
+              const matchingFallback = fallbackProjects.find(f => f.title === dbProj.title);
+              return {
+                ...dbProj,
+                status: matchingFallback?.status || 'Live & Success',
+                version: matchingFallback?.version || 'v1.0.0'
+              };
+            });
+            setProjects(merged);
           }
         }
       } catch (err) {
@@ -107,7 +124,7 @@ export default function Projects() {
   );
 
   return (
-    <section id="projects" className="py-32 bg-slate-950 relative overflow-hidden">
+    <section id="projects" className="py-32 bg-[#030014] relative overflow-hidden">
       {/* Background Glows */}
       <div className="absolute top-[20%] left-[5%] w-72 h-72 rounded-full bg-blue-955/10 blur-[120px] pointer-events-none animate-float-3" />
 
@@ -115,46 +132,59 @@ export default function Projects() {
         
         {/* Section Title */}
         <div className="text-center mb-20">
-          <span className="text-xs font-bold text-cyan-500 uppercase tracking-widest block mb-3 font-mono">03 / Works</span>
+          <span className="text-xs font-bold text-cyan-500 uppercase tracking-widest block mb-3 font-mono">03 / Projects</span>
           <h2 className="font-heading font-black text-4xl md:text-6xl text-white tracking-normal leading-normal">
-            My Built Projects
+            Dynamic Dev Modules
           </h2>
           <div className="w-16 h-1 bg-cyan-500 rounded mt-5 mx-auto" />
         </div>
 
-        {/* Featured Projects Highlight Stack */}
-        <div className="space-y-10 mb-16">
+        {/* Featured Projects Stack - Redesigned as Dev Modules */}
+        <div className="space-y-8 mb-16">
           {featured.map((proj) => (
             <div
               key={proj.title}
-              className="p-10 md:p-14 glass-card glass-card-hover transition-all duration-500 relative overflow-hidden group"
+              className="p-8 md:p-10 glass-card glass-card-hover transition-all duration-500 relative overflow-hidden group"
             >
               {/* Ambient inner glow */}
-              <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-blue-500/10 blur-3xl pointer-events-none group-hover:bg-blue-500/20 transition-all duration-500" />
+              <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-cyan-500/5 blur-3xl pointer-events-none group-hover:bg-cyan-500/10 transition-all duration-500" />
               
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 {/* Details */}
-                <div className="lg:col-span-8 space-y-5">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-650/10 border border-blue-600/20 text-blue-400 text-xs font-extrabold tracking-widest uppercase font-mono">
-                    <Sparkles size={14} />
-                    {proj.tag}
+                <div className="lg:col-span-8 space-y-4">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-500/5 border border-cyan-500/20 text-cyan-400 text-[10px] font-mono font-bold tracking-wider uppercase">
+                      <Sparkles size={11} />
+                      {proj.tag}
+                    </span>
+                    
+                    {/* Status indicator tag */}
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/5 border border-emerald-500/20 text-emerald-400 text-[9px] font-mono">
+                      <span className="w-1 h-1 rounded-full bg-emerald-400 animate-ping mr-1" />
+                      {proj.status}
+                    </span>
+
+                    {/* Version parameter tag */}
+                    <span className="text-[9px] font-mono text-slate-500">
+                      {proj.version}
+                    </span>
                   </div>
                   
-                  <h3 className="font-heading font-black text-3xl md:text-4xl text-white tracking-normal leading-tight flex flex-wrap items-center gap-3">
+                  <h3 className="font-heading font-black text-2xl md:text-3xl text-white tracking-normal leading-tight flex flex-wrap items-center gap-3">
                     {proj.title}
-                    <span className="text-sm md:text-base font-sans font-normal text-zinc-500">{proj.sub}</span>
+                    <span className="text-sm font-sans font-normal text-zinc-550">{proj.sub}</span>
                   </h3>
                   
-                  <p className="font-sans text-sm md:text-base text-slate-355 leading-relaxed font-light">
+                  <p className="font-sans text-xs md:text-sm text-slate-400 leading-relaxed font-light">
                     {proj.description}
                   </p>
                   
                   {/* Tech/Tags */}
-                  <div className="flex flex-wrap gap-2.5 pt-3">
+                  <div className="flex flex-wrap gap-2 pt-2">
                     {proj.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-4 py-1.5 text-xs font-semibold rounded-full bg-slate-900 border border-slate-800 text-slate-450 group-hover:border-blue-600/25 group-hover:text-blue-300 transition-colors font-mono"
+                        className="px-3.5 py-1 text-[10px] font-semibold rounded-lg bg-[#040118]/60 border border-slate-900 text-slate-400 group-hover:border-cyan-500/30 group-hover:text-cyan-300 transition-colors font-mono"
                       >
                         {tag}
                       </span>
@@ -168,11 +198,11 @@ export default function Projects() {
                     href={proj.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full lg:w-auto px-10 py-5 rounded-2xl font-bold text-white bg-blue-600 hover:bg-blue-550 transition-all shadow-[0_0_35px_rgba(59,130,246,0.3)] flex items-center justify-center gap-2.5 group cursor-pointer text-center uppercase tracking-wider text-sm"
+                    className="w-full lg:w-auto px-8 py-4.5 rounded-xl font-mono font-bold text-white bg-blue-600 hover:bg-blue-550 transition-all shadow-[0_0_25px_rgba(59,130,246,0.25)] flex items-center justify-center gap-2 cursor-pointer text-center uppercase tracking-wider text-xs"
                   >
-                    {iconMap[proj.iconType] || <FolderGit2 size={22} />}
-                    Visit {proj.title}
-                    <ExternalLink size={16} />
+                    {iconMap[proj.iconType] || <FolderGit2 size={18} />}
+                    run_demo
+                    <ExternalLink size={13} />
                   </a>
                 </div>
               </div>
@@ -185,24 +215,24 @@ export default function Projects() {
           {normal.map((project) => (
             <div
               key={project.title}
-              className="p-8 rounded-3xl glass-card glass-card-hover flex flex-col group max-w-md w-full"
+              className="p-8 rounded-3xl glass-card glass-card-hover flex flex-col group max-w-md w-full relative"
             >
-              {/* Header Icon */}
-              <div className="flex items-center justify-between mb-8">
-                <div className="p-3 bg-slate-900/60 rounded-xl border border-slate-800 text-zinc-550 group-hover:text-blue-400 transition-colors">
-                  {iconMap[project.iconType] || <FolderGit2 size={20} />}
+              {/* Header Icon & actions */}
+              <div className="flex items-center justify-between mb-6">
+                <div className="p-3 bg-[#040118]/60 rounded-xl border border-slate-900 text-zinc-500 group-hover:text-blue-400 transition-colors">
+                  {iconMap[project.iconType] || <FolderGit2 size={18} />}
                 </div>
                 
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3">
                   {project.github && (
                     <a
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-zinc-555 hover:text-white transition-colors"
+                      className="text-zinc-500 hover:text-white transition-colors"
                       title="View Code on GitHub"
                     >
-                      <GithubIcon size={18} />
+                      <GithubIcon size={16} />
                     </a>
                   )}
                   {project.link && (
@@ -210,10 +240,10 @@ export default function Projects() {
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-zinc-555 hover:text-cyan-400 transition-colors"
+                      className="text-zinc-500 hover:text-cyan-400 transition-colors"
                       title="View Live Demo"
                     >
-                      <ExternalLink size={18} />
+                      <ExternalLink size={16} />
                     </a>
                   )}
                 </div>
@@ -222,20 +252,24 @@ export default function Projects() {
               {/* Title & Description */}
               <div className="flex-1 flex flex-col justify-between">
                 <div>
-                  <h4 className="font-heading font-bold text-xl text-white group-hover:text-blue-400 transition-colors duration-300 leading-snug">
+                  <div className="flex items-center gap-2.5 mb-3">
+                    <span className="text-[9px] font-mono text-zinc-550 uppercase tracking-widest">repository</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  </div>
+                  <h4 className="font-heading font-bold text-lg text-white group-hover:text-cyan-400 transition-colors duration-300 leading-snug">
                     {project.title}
                   </h4>
-                  <p className="font-sans text-sm text-slate-400 mt-4 leading-relaxed font-light">
+                  <p className="font-sans text-xs text-slate-400 mt-3 leading-relaxed font-light">
                     {project.description}
                   </p>
                 </div>
 
                 {/* Tags */}
-                <div className="flex flex-wrap gap-2 mt-8">
+                <div className="flex flex-wrap gap-1.5 mt-6 pt-4 border-t border-slate-900/60">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-[10.5px] font-bold text-slate-500 bg-slate-900 border border-slate-850 px-2.5 py-1 rounded font-mono"
+                      className="text-[9.5px] font-bold text-slate-500 bg-[#040118]/50 px-2 py-0.5 rounded font-mono"
                     >
                       {tag}
                     </span>

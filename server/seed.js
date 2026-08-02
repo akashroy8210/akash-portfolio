@@ -27,12 +27,12 @@ const projectsData = [
     iconType: 'BookOpen'
   },
   {
-    title: 'GiftAlchemy',
-    sub: 'Live Gifting & Custom Box Venture',
+    title: 'Anka Surprise',
+    sub: 'Custom Surprise Experience Startup',
     description: 'My live surprise experiences startup. We design, package, and ship premium customized surprise gift boxes and plan curated anniversary/birthday experience packages. The platform handles direct ordering, personalization parameters, and automated tracking integrations.',
     tag: 'Live Business',
-    link: 'https://giftalchemy.com',
-    tags: ['Business Operations', 'E-Commerce', 'Brand Design', 'Logistics'],
+    link: 'https://ankasurprise.in',
+    tags: ['E-Commerce', 'Node JS', 'MongoDB', 'Business Operations', 'Logistics'],
     iconType: 'Gift'
   },
   {
